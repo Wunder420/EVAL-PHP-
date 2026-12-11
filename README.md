@@ -11,5 +11,3 @@ php -S localhost:8000 -t .
 ```
 
 Ouvre ensuite <http://localhost:8000/TP%20PHP%20ateliers/>.
-
-Le guide pour comprendre le code se trouve dans [instruction/GUIDE.md](instruction/GUIDE.md).
