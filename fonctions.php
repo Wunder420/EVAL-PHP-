@@ -1,10 +1,12 @@
 <?php
 
+// Calcule le nombre de places qui ne sont pas encore prises.
 function placesRestantes($capacite, $inscrits)
 {
     return $capacite - $inscrits;
 }
 
+// Choisit le texte à afficher selon le nombre de places disponibles.
 function statutAtelier($places)
 {
     if ($places === 0) {
@@ -16,6 +18,7 @@ function statutAtelier($places)
     }
 }
 
+// Cherche l'atelier par son identifiant ; renvoie null si aucun ne correspond.
 function trouverAtelier($identifiant, $ateliers)
 {
     foreach ($ateliers as $atelier) {

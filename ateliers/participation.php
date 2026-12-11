@@ -1,11 +1,14 @@
 <?php
 
+// Les pages du dossier ateliers remontent d'un niveau pour charger les fichiers communs.
 require_once __DIR__.'/../config.php';
 include_once PROJECT_ROOT.'/donnees.php';
 include_once PROJECT_ROOT.'/fonctions.php';
 
+// GET affiche le formulaire ; POST signifie qu'il vient d'être envoyé.
 $estPost = $_SERVER['REQUEST_METHOD'] === 'POST';
 
+// Le formulaire renvoie l'identifiant caché dans POST après son envoi.
 if ($estPost) {
     $identifiant = $_POST['id'] ?? '';
 } else {
@@ -19,6 +22,7 @@ $prenom = '';
 $nombreSaisi = '1';
 $nombreDemande = 0;
 
+// On recherche à nouveau l'atelier et on vérifie ses places côté serveur.
 if ($atelier === null) {
     http_response_code(404);
 } else {
@@ -29,6 +33,7 @@ if ($atelier !== null && $placesRestantes > 0) {
     if ($estPost) {
         $prenomRecu = $_POST['prenom'] ?? '';
         if (is_string($prenomRecu)) {
+            // trim enlève les espaces au début et à la fin du prénom.
             $prenom = trim($prenomRecu);
         }
 
@@ -38,15 +43,18 @@ if ($atelier !== null && $placesRestantes > 0) {
         } else {
             $nombreSaisi = '';
         }
+        // Ce filtre renvoie false si la saisie n'est pas un entier valide.
         $nombreDemande = filter_var($nombreSaisi, FILTER_VALIDATE_INT);
 
         if ($prenom === '') {
             $erreur = 'Saisissez un prénom.';
+        // || veut dire « ou » : une seule règle vraie suffit à refuser la quantité.
         } elseif ($nombreDemande === false || $nombreDemande < 1 || $nombreDemande > 3) {
             $erreur = 'Le nombre de places doit être un entier entre 1 et 3.';
         } elseif ($nombreDemande > $placesRestantes) {
             $erreur = 'Il ne reste que ' . $placesRestantes . ' place(s) pour cet atelier.';
         } else {
+            // Ici, toutes les vérifications sont passées : on affiche le récapitulatif.
             $reussite = true;
         }
     }

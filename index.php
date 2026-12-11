@@ -1,16 +1,18 @@
 <?php
 
+// On charge une fois la configuration, les données et les fonctions du projet.
 require_once __DIR__.'/config.php';
 include_once PROJECT_ROOT.'/donnees.php';
 include_once PROJECT_ROOT.'/fonctions.php';
 
-// Je récupère le jour demandé dans l'adresse.
+// Le filtre jour vient de l'URL, par exemple index.php?jour=2.
 $jour = $_GET['jour'] ?? '';
 $ateliersFiltres = [];
 $messageFiltre = '';
 
-// Je parcours les ateliers et garde ceux qui correspondent au filtre.
-if ($jour == '' || ($jour >= 1 && $jour <= 2)) {
+// Seuls le programme complet et les jours 1 ou 2 sont acceptés.
+if ($jour === '' || $jour === '1' || $jour === '2') {
+    // On copie dans un nouveau tableau seulement les ateliers qui correspondent.
     foreach ($ateliers as $atelier) {
         if ($jour == '' || $jour == $atelier['jour']) {
             $ateliersFiltres[] = $atelier;
@@ -24,6 +26,7 @@ if (count($ateliersFiltres) === 0 && $messageFiltre === '') {
     $messageFiltre = 'Il n’y a aucun atelier pour ce filtre.';
 }
 
+// On additionne les places restantes des ateliers qui seront affichés.
 $totalPlaces = 0;
 foreach ($ateliersFiltres as $atelier) {
     $totalPlaces = $totalPlaces + placesRestantes($atelier['capacite'], $atelier['inscrits']);
@@ -31,7 +34,7 @@ foreach ($ateliersFiltres as $atelier) {
 
 $resume = count($ateliersFiltres) . ' ateliers · ' . $totalPlaces . ' places restantes';
 
-// Je cherche le premier atelier qui a encore des places.
+// On s'arrête dès qu'on trouve le premier atelier disponible.
 $atelierAdecouvrir = null;
 $indexAtelier = 0;
 while ($indexAtelier < count($ateliersFiltres) && $atelierAdecouvrir === null) {
@@ -46,6 +49,7 @@ while ($indexAtelier < count($ateliersFiltres) && $atelierAdecouvrir === null) {
 }
 
 $pageTitle = 'Le programme';
+// Le header ouvre le HTML commun aux différentes pages.
 include_once PROJECT_ROOT.'/fragments/header.php';
 ?>
 <p>Deux journées · quatre ateliers</p>
@@ -60,6 +64,7 @@ include_once PROJECT_ROOT.'/fragments/header.php';
 </nav>
 
 <?php
+// On affiche soit le message de filtre, soit le premier atelier disponible.
 if ($messageFiltre !== '') {
     echo '<p>'.htmlspecialchars($messageFiltre, ENT_QUOTES, 'UTF-8').'</p>';
 } elseif ($atelierAdecouvrir !== null) {
@@ -72,6 +77,7 @@ if ($messageFiltre !== '') {
 ?>
 
 <h2>Ateliers</h2>
+<!-- foreach crée une section HTML pour chaque atelier filtré. -->
 <?php foreach ($ateliersFiltres as $atelier) { ?>
     <?php
     $places = placesRestantes($atelier['capacite'], $atelier['inscrits']);

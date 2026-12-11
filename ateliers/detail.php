@@ -1,13 +1,16 @@
 <?php
 
+// Depuis ce sous-dossier, ../ remonte à la racine du projet.
 require_once __DIR__.'/../config.php';
 include_once PROJECT_ROOT.'/donnees.php';
 include_once PROJECT_ROOT.'/fonctions.php';
 
+// L'identifiant de la fiche est transmis dans l'URL avec ?id=...
 $identifiant = $_GET['id'] ?? '';
 $atelier = trouverAtelier($identifiant, $ateliers);
 
 if ($atelier === null) {
+    // La réponse HTTP 404 doit être définie avant l'envoi du HTML.
     http_response_code(404);
     $pageTitle = 'Atelier introuvable';
 } else {
@@ -16,6 +19,7 @@ if ($atelier === null) {
     $statut = statutAtelier($places);
 }
 
+// On prépare le titre avant de charger le header partagé.
 include_once PROJECT_ROOT.'/fragments/header.php';
 ?>
 <?php if ($atelier === null) { ?>

@@ -1,3 +1,4 @@
+<?php // Début commun des pages ; $pageTitle est défini avant l'inclusion. ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

@@ -1,5 +1,6 @@
 <?php
 
+// Chaque atelier est un tableau associatif avec ses informations de départ.
 $ateliers = [
     [
         'id' => 'html',
